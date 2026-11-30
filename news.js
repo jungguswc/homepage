@@ -289,6 +289,15 @@ const PRESS_SEED = [
     url: "https://www.timenews.co.kr/article/1755064"
   },
   {
+    id: "p-20261124-dkilbo",
+    date: "2026-11-24",
+    media: "대경일보",
+    cat: "구 협의체",
+    title: "대구중구·중구지역사회보장협의체, 서문교회150여명 ‘따뜻한 중구만들기 온정나눔’",
+    summary: "11월 23일 서문교회 주차장에서 협의체 위원과 후원자, 자원봉사자 150여 명이 함께 온정나눔키트를 만들고, 약 4,300만 원 상당의 후원금품으로 취약계층 300세대와 홀로 사는 어르신 세대에 나눔키트·김장김치·겨울이불을 전달했다는 소식입니다.",
+    url: "https://www.dkilbo.com/news/articleView.html?idxno=561978"
+  },
+  {
     id: "p-20260624-sisa",
     date: "2026-06-24",
     media: "시사저널",
