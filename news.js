@@ -311,6 +311,15 @@ const PRESS_SEED = [
     url: "https://www.dkilbo.com/news/articleView.html?idxno=561978"
   },
   {
+    id: "p-20261201-ksmnews",
+    date: "2026-12-01",
+    media: "경상매일신문",
+    cat: "동 협의체",
+    title: "대구 중구 대신동 지역사회보장협의체, 사랑의 김장김치로 온정",
+    summary: "대신동 지역사회보장협의체가 서문교회 김장김치 담그기 행사에 참여해 직접 김치를 담그고, 서문복지재단 협약사업비로 마련한 김장김치를 관내 취약계층 15가구에 전달하며 안부를 살폈다는 소식입니다.",
+    url: "https://www.ksmnews.co.kr/news/view.php?idx=631799"
+  },
+  {
     id: "p-20260624-sisa",
     date: "2026-06-24",
     media: "시사저널",
