@@ -103,7 +103,7 @@ const NOTICE_SEED = [
     files: [],
     link: "news.html",
     popupFrom: "2026-12-12",
-    popupTo: "2026-12-18"
+    popupTo: "2026-12-31"
   },
   {
     id: "seed-2026-dong-report",
