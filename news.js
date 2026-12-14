@@ -342,6 +342,24 @@ const PRESS_SEED = [
     url: "https://www.ksmnews.co.kr/news/view.php?idx=631799"
   },
   {
+    id: "p-20261118-dkilbo",
+    date: "2026-11-18",
+    media: "대경일보",
+    cat: "동 협의체",
+    title: "대구 중구 남산3동 지역사회보장협의체, 김장김치 40상자 행정복지센터 기탁",
+    summary: "남산3동 지역사회보장협의체 위원들이 뜻을 모아 마련한 김장김치 40상자(약 100만 원 상당)를 남산3동 행정복지센터에 기탁해 어려운 이웃에게 전달하기로 했다는 소식입니다.",
+    url: "https://www.dkilbo.com/news/articleView.html?idxno=561316"
+  },
+  {
+    id: "p-20261122-dkilbo",
+    date: "2026-11-22",
+    media: "대경일보",
+    cat: "동 협의체",
+    title: "대구시 중구 각 동 협의단체, 김장철 취약계층 따뜻한 겨울나기 김장 나눔",
+    summary: "남산1동 지역사회보장협의체가 배추 100포기로 담근 김장김치를 홀몸 어르신·장애인 등 50가구와 경로당 3곳에 전달하고, 남산2동 지역사회보장협의체가 남산하누리협동조합과 함께 저소득 홀로어르신 30세대에 김장김치를 전달했다는 소식입니다.",
+    url: "https://www.dkilbo.com/news/articleView.html?idxno=561643"
+  },
+  {
     id: "p-20260624-sisa",
     date: "2026-06-24",
     media: "시사저널",
