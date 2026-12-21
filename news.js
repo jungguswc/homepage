@@ -373,6 +373,33 @@ const PRESS_SEED = [
     url: "https://www.dkilbo.com/news/articleView.html?idxno=561643"
   },
   {
+    id: "p-20261214-dkilbo",
+    date: "2026-12-14",
+    media: "대경일보",
+    cat: "동 협의체",
+    title: "대구 중구, 복지 관계자 120여명 ‘2026년 동 지역사회보장협의체 성과보고회’ 개최",
+    summary: "12월 11일 중구청 5층 대강당에서 동 지역사회보장협의체 위원과 동장, 복지 관계자 등 120여 명이 참석한 가운데 유공자 표창과 6개 동의 1마을 1특화사업 우수사례 발표를 진행하고, ‘함께 걸어온 길, 함께 걸어갈 내일’을 주제로 2027 희망복지 중구의 비전을 공개했다는 소식입니다.",
+    url: "https://www.dkilbo.com/news/articleView.html?idxno=564367"
+  },
+  {
+    id: "p-20261220-dkilbo",
+    date: "2026-12-20",
+    media: "대경일보",
+    cat: "동 협의체",
+    title: "대구시 중구, 성내2동 지역사회보장협의체 이웃사랑 실천 밑반찬 이웃 30명 전달",
+    summary: "성내2동 지역사회보장협의체 위원들이 재료 준비부터 조리, 포장까지 직접 맡아 밑반찬 5종과 떡을 마련하고, 지역 내 어려운 이웃 30명에게 전달했다는 소식입니다.",
+    url: "https://www.dkilbo.com/news/articleView.html?idxno=565254"
+  },
+  {
+    id: "p-20261115-dkilbo",
+    date: "2026-11-15",
+    media: "대경일보",
+    cat: "동 협의체",
+    title: "대구중구성내1동지역사회보장협의체,‘꿈을 잇고,행복을 나누다’ 마을품장학금총600만원전달식",
+    summary: "성내1동 지역사회보장협의체가 지역 후원자의 도움으로 마련한 마을품장학금을 지역 청소년 11명에게 전달했다는 소식입니다.",
+    url: "https://www.dkilbo.com/news/articleView.html?idxno=560808"
+  },
+  {
     id: "p-20260624-sisa",
     date: "2026-06-24",
     media: "시사저널",
