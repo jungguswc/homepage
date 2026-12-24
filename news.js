@@ -102,6 +102,19 @@ const NOTICE_HEADS = ["공지", "공고", "모집", "교육", "회의", "캠페�
 /* 홈페이지에 고정으로 넣어 둔 공지 (첨부파일은 notice 폴더) */
 const NOTICE_SEED = [
   {
+    id: "seed-2026-yearend-thanks",
+    head: "인사",
+    date: "2026-12-24",
+    title: "위원 여러분, 한 해 동안 감사했습니다",
+    body: "올 한 해 이웃의 안부를 먼저 살피고 따뜻한 마음을 나누어 주신 위원 여러분께 진심으로 감사드립니다.\n새해에도 건강하시고, 가정에 늘 평안이 함께하시기를 바랍니다.\n\n대구중구지역사회보장협의체",
+    pin: false,
+    photos: ["news/2026-yearend-thanks.jpg"],
+    files: [],
+    link: "",
+    popupFrom: "2026-12-28",
+    popupTo: "2026-12-31"
+  },
+  {
     id: "seed-2026-external-director",
     head: "모집",
     date: "2026-12-17",
@@ -125,7 +138,7 @@ const NOTICE_SEED = [
     files: [],
     link: "news.html",
     popupFrom: "2026-12-12",
-    popupTo: "2026-12-31"
+    popupTo: "2026-12-16"
   },
   {
     id: "seed-2026-dong-report",
@@ -193,6 +206,7 @@ function noticeIsNew(n) {
 
 /* ───────────── 메인 화면 공지 팝업 ─────────────
  * 공지에 팝업 시작일·종료일(popupFrom, popupTo)이 있으면 그 기간 동안 첫 화면에 띄움.
+ * 기간이 겹치면 최신 2건까지: PC는 나란히, 휴대폰은 하나를 닫으면 다음 것이 나옴.
  * '오늘 하루 보지 않기'는 이 브라우저에만 기억됨.
  */
 function noticeToday() {
@@ -206,9 +220,10 @@ async function noticePopupInit() {
   const live = items.filter(n => n.popupFrom && n.popupTo && n.popupFrom <= today && today <= n.popupTo);
   if (!live.length) return;
   live.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
-  const n = live[0];
-  const key = "notice-popup-hide-" + n.id;
-  try { if (localStorage.getItem(key) === today) return; } catch (e) {}
+  const hideKey = n => "notice-popup-hide-" + n.id;
+  const hidden = n => { try { return localStorage.getItem(hideKey(n)) === today; } catch (e) { return false; } };
+  const show = live.slice(0, 2).filter(n => !hidden(n));
+  if (!show.length) return;
 
   if (!document.getElementById("np-style")) {
     const st = document.createElement("style");
@@ -229,18 +244,20 @@ async function noticePopupInit() {
 .np-foot{display:flex;border-top:1px solid #E3E6EF;margin-top:12px}
 .np-foot button{flex:1;border:0;background:#F7F8FC;padding:13px;font:inherit;font-size:14px;color:#454B60;cursor:pointer}
 .np-foot button+button{border-left:1px solid #E3E6EF}
-.np-foot button:hover{background:#EEF0F8}`;
+.np-foot button:hover{background:#EEF0F8}
+@media(min-width:900px){.np-back.two{gap:20px}.np-back.two .np-in{flex:1}.np-back.two .np-in p{-webkit-line-clamp:12}}
+@media(max-width:899px){.np-back .np~.np{display:none}}`;
     document.head.appendChild(st);
   }
 
   const wrap = document.createElement("div");
-  wrap.className = "np-back";
-  wrap.innerHTML = `
-    <div class="np" role="dialog" aria-modal="true" aria-labelledby="np-title" tabindex="-1">
+  wrap.className = "np-back" + (show.length > 1 ? " two" : "");
+  wrap.innerHTML = show.map((n, i) => `
+    <div class="np" role="dialog" aria-modal="true" aria-labelledby="np-title-${i}" tabindex="-1" data-i="${i}">
       <div class="np-top">📢 ${newsEsc(n.head || "공지")}</div>
       <div class="np-in">
         <div class="np-meta">${newsDate(n.date)}</div>
-        <h2 id="np-title">${newsEsc(n.title)}</h2>
+        <h2 id="np-title-${i}">${newsEsc(n.title)}</h2>
         ${(n.photos || []).length ? newsImg(n.photos[0], 900, n.title) : ""}
         ${(n.photos || []).length ? "" : `<p>${newsEsc(n.body)}</p>`}
       </div>
@@ -252,15 +269,23 @@ async function noticePopupInit() {
         <button type="button" data-a="today">오늘 하루 보지 않기</button>
         <button type="button" data-a="close">닫기</button>
       </div>
-    </div>`;
-  const close = () => { wrap.remove(); document.removeEventListener("keydown", onKey); };
-  const onKey = e => { if (e.key === "Escape") close(); };
+    </div>`).join("");
+  /* 하나씩 닫고, 마지막 것을 닫으면 어두운 배경까지 치움 */
+  const close = box => {
+    box.remove();
+    const next = wrap.querySelector(".np");
+    if (next) { wrap.classList.remove("two"); next.focus(); return; }
+    wrap.remove();
+    document.removeEventListener("keydown", onKey);
+  };
+  const onKey = e => { if (e.key === "Escape") close(document.activeElement.closest(".np") || wrap.querySelector(".np")); };
   wrap.addEventListener("click", e => {
-    if (e.target === wrap) return close();
+    if (e.target === wrap) return close(wrap.querySelector(".np"));
     const b = e.target.closest("button[data-a]");
     if (!b) return;
-    if (b.dataset.a === "today") { try { localStorage.setItem(key, today); } catch (err) {} }
-    close();
+    const box = b.closest(".np");
+    if (b.dataset.a === "today") { try { localStorage.setItem(hideKey(show[box.dataset.i]), today); } catch (err) {} }
+    close(box);
   });
   document.addEventListener("keydown", onKey);
   document.body.appendChild(wrap);
